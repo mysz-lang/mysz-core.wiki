@@ -23,7 +23,7 @@ Functions are defined with the `fn` keyword. To expose an entry point to the sys
 ```mysz
 fn square(n: int): int {
     return n * n;
-}
+};
 ```
 
 ### public function
@@ -65,7 +65,7 @@ They follow this structure:
 ```pseudo-code mysz
 for (initial; condition; step) {
     ... body ...
-}
+};
 ```
 
 E.G.
