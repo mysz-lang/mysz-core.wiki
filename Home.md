@@ -5,5 +5,3 @@ Mysz is a fast, statically typed, systems-adjacent programming language engineer
 ## Architecture & Wiki Navigation
 * [[Language Specification & Syntax]]: Learn the basic syntax rules, variables, strings, and loops.
 * [[Type System & Pointers]]: Deep dive into primitives, native arrays, and raw memory pointer allocation.
-* [[Compiler Pipeline Architecture]]: See how `mysz-core` converts source text into functional machine instructions.
-* [[The C Runtime Interop]]: Documentation on the standard library and underlying `runtime.c` memory footprint.
