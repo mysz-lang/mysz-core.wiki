@@ -55,6 +55,7 @@ if (flag == true) {
 } else {
     print_str("Condition is false", true);
 };
+```
 
 ### For loops
 
