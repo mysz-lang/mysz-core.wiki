@@ -64,6 +64,7 @@ fn pub main(): int {
     var examplestr = "Hello, world!";
     var examplestring: ptr<char> = String(examplestr);
     examplestring[13] = '?';
+    var len: int = String_len(examplestring);
     for (var i = 0; i < len; i = i + 1) {
         print_char(examplestring[i], false);
     };
