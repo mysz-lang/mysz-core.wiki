@@ -32,13 +32,8 @@ fn square(n: int): int {
 use std::io;
 
 fn pub main(): int {
-    var message = "Hello, world!";
-    var len: int = 13;
-    
-    for (var i = 0; i < len; i = i + 1) {
-        print_char(x[i], false);
-    };
-    print_char('\n', false);
+    var message = "Hello, world!"; 
+    print_str(message, true);
     return 0;
 };
 ```
