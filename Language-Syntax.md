@@ -1,4 +1,4 @@
-# Language Specification & Syntax
+# Language Syntax
 
 Mysz code uses explicit statement structuring. Lines containing inline statements or assignments must end with a semicolon, including block statements like if, while and functions.
 
