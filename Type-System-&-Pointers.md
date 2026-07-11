@@ -75,3 +75,38 @@ fn pub main(): int {
 > ./program
 Hello, world?
 ```
+
+## Structs
+
+Structs in Mysz are C-compliant structs that act as usertypes:
+
+### Syntax for decleration
+
+```mysz
+struct MyStruct {
+    val_one: int,
+    val_two: str,
+    val_three: ptr<ptr<[int; 3]>>,
+};
+```
+
+### Syntax for assignment
+
+```mysz
+var x: [int; 3] = [1,2,3];
+var y: ptr<[int;3]> = &x;
+var z: ptr<ptr<[int;3]>> = &y;
+
+var value: MyStruct = MyStruct { val_one: x[0], val_two: "Hello, world!", val_three: z };
+```
+
+### Dot access
+
+You can access fields within structs using dot access syntax:
+
+```mysz
+fn main(): int {
+    var a = value.val_one;
+    return 0;
+};
+```
