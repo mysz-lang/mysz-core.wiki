@@ -152,7 +152,7 @@ extern fn box_push<T>(b: ptr<Box<T>>, element: ptr<T>);
 extern fn box_destroy<T>(b: ptr<Box<T>>);
 ```
 
-### `sizeof`
+## `sizeof`
 `sizeof(T)` returns the byte size of a type as an `int`, and works with a generic type parameter — it resolves to the size of whatever concrete type `T` was instantiated with:
 ```mysz
 box_init::<T>(b, sizeof(T));
