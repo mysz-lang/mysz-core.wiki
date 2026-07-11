@@ -14,6 +14,24 @@ var flag = true;
 counter = counter + 1;
 ```
 
+## Comments
+Mysz supports both single-line and multi-line comments. Comments are stripped during lexing and have no effect on program behavior.
+### Single-line
+Single-line comments start with `//` and run to the end of the line.
+```mysz
+// this is a comment!
+var x = 5; // trailing comments are also fine
+```
+### Multi-line
+Multi-line comments open with `//'` and close with `'//`. Everything between the delimiters is ignored, including newlines.
+```mysz
+//'
+This is a
+multi-line comment
+'//
+```
+Multi-line comments do not nest — the comment ends at the first `'//` encountered.
+
 ## Functions & Linkage Visibility
 
 Functions are defined with the `fn` keyword. To expose an entry point to the system linker or share it across modules, append the `pub` modifier keyword right after `fn`.
