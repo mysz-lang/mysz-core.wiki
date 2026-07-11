@@ -101,3 +101,59 @@ extern fn print_str(a: str, newline: bool);
 extern fn print_int(n: int, newline: bool);
 extern fn print_char(c: char, newline: bool);
 ```
+
+## Generics
+Mysz supports generic structs and generic functions using angle-bracket type parameters (`<T>`), similar to type parameters in other statically-typed languages. A single type parameter is supported per declaration.
+
+### Generic structs
+```mysz
+struct Box<T> {
+    length: int,
+    capacity: int,
+    elementSize: int,
+    data: ptr<T>,
+};
+```
+A generic struct is instantiated by supplying a concrete type in place of `T` when declaring a variable:
+```mysz
+var x: Box<char>;
+var nums: Box<int>;
+```
+
+### Generic functions
+Functions can declare a type parameter the same way, and use it anywhere a type is expected in their signature or body — including in `ptr<T>` parameters and in `sizeof(T)`:
+```mysz
+fn pub Box_init<T>(b: ptr<Box<T>>) {
+    box_init::<T>(b, sizeof(T));
+};
+```
+
+### Calling a generic function: explicit type arguments required
+**Type arguments are never inferred from call arguments.** Every call to a generic function must supply its type parameter explicitly with `::<T>`, even when the concrete type seems obvious from the arguments passed:
+```mysz
+Box_init::<int>(&x);
+box_push::<int>(&x, &1);
+```
+Omitting the type argument is a compile error:
+```mysz
+box_push(&x, &1);
+```
+
+```
+> ./program
+Type Error: Function 'box_push' expects 1 type parameters, found 0
+```
+
+### Generic extern functions
+`extern fn` declarations can also be generic, letting a single external/runtime symbol be called with different concrete types. As with any generic function, the type argument must be given explicitly at the call site:
+```mysz
+extern fn box_init<T>(b: ptr<Box<T>>, elementSize: int);
+extern fn box_push<T>(b: ptr<Box<T>>, element: ptr<T>);
+extern fn box_destroy<T>(b: ptr<Box<T>>);
+```
+
+### `sizeof`
+`sizeof(T)` returns the byte size of a type as an `int`, and works with a generic type parameter — it resolves to the size of whatever concrete type `T` was instantiated with:
+```mysz
+box_init::<T>(b, sizeof(T));
+```
