@@ -7,10 +7,11 @@ mysz relies on strict static type resolution to guarantee type-safe execution an
 Primitive types represent single scalar values that map directly to native machine registers.
 
 1. `int`: A 64-bit signed integer.
-2. `bool`: A boolean.
-3. `char`: A single character byte.
-4. `str`: A raw, immutable string literal reference pointing to read-only data.
-5. `void`: An empty type used specifically to indicate that a function has no return value.
+2. `uint`: A 64-bit unsigned integer.
+3. `bool`: A boolean.
+4. `char`: A single character byte.
+5. `str`: A raw, immutable string literal reference pointing to read-only data.
+6. `void`: An empty type used specifically to indicate that a function has no return value.
 
 ## Fixed-Size Arrays ([T; N])
 
