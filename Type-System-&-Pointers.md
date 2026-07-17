@@ -8,10 +8,12 @@ Primitive types represent single scalar values that map directly to native machi
 
 1. `int`: A 64-bit signed integer.
 2. `uint`: A 64-bit unsigned integer.
-3. `bool`: A boolean.
-4. `char`: A single character byte.
-5. `str`: A raw, immutable string literal reference pointing to read-only data.
-6. `void`: An empty type used specifically to indicate that a function has no return value.
+3. `i8`: A 8-bit signed integer.
+4. `u8`: A 8-bit unsigned integer.
+5. `bool`: A boolean.
+6. `char`: A single character byte.
+7. `str`: A raw, immutable string literal reference pointing to read-only data.
+8. `void`: An empty type used specifically to indicate that a function has no return value.
 
 ## Fixed-Size Arrays ([T; N])
 
