@@ -175,3 +175,58 @@ extern fn box_destroy<T>(b: ptr<Box<T>>);
 ```mysz
 box_init::<T>(b, sizeof(T));
 ```
+
+## Constants
+
+Constants are variables defined in the global scope outside of functions, they don't appear in the compiled .o file but instead are immediately swapped with their values during compilation.
+
+```mysz
+const x: uint = 20;
+use std::io;
+
+fn pub main(): int {
+    uint_print(x);
+    return 0;
+};
+```
+
+after compilation, it's effectively:
+```mysz
+use std::io;
+
+fn pub main(): int {
+    uint_print(20);
+    return 0;
+};
+```
+
+
+## Type Casting
+
+There are 3 types of type casting currently available:
+
+### Bit Cast
+
+Nothing about the value actually changes, just the type
+
+supported bit casts:
+
+ptr<T> -> ptr<T>
+
+ptr<char> -> str
+
+### Extend
+
+Increases how much bytes is used to store the value
+
+supported extends:
+
+I8 | U8 -> Int | UInt
+
+### Truncate
+
+Truncates how much bytes is used to store the value, by just ignoring the high bits.
+
+supported truncates:
+
+Int | UInt -> I8 | U8
