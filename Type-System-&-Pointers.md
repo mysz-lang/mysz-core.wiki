@@ -14,6 +14,23 @@ Primitive types represent single scalar values that map directly to native machi
 6. `char`: A single character byte.
 7. `str`: A raw, immutable string literal reference pointing to read-only data.
 8. `void`: An empty type used specifically to indicate that a function has no return value.
+9. `nil`: An empty type used to specify that a value is empty.
+10. `double`: A double-precision floating point (f64).
+11. `float`: A floating point (f32).
+
+## Floating point types
+
+### Doubles
+
+you can make a double literal by adding the `d` onto a float literal:
+
+0.3d -> double literal of 0.3
+
+### Floats
+
+you can make a float literal by having to integer values between a period:
+
+0.3 -> float literal of 0.3
 
 ## Fixed-Size Arrays ([T; N])
 
