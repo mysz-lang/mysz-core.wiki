@@ -51,7 +51,7 @@ use std::io;
 
 fn pub main(): int {
     var message = "Hello, world!"; 
-    print_str(message, true);
+    print_str(message);
     return 0;
 };
 ```
@@ -72,10 +72,10 @@ if (flag == true) {
 
 ### For loops
 
-for loops also have parentheses around the init; condition; and step statements and expression.
+for loops also have parentheses around the (init; condition; step) statements and expression.
 
 They follow this structure:
-```pseudo-code mysz
+```pseudo-code
 for (initial; condition; step) {
     ... body ...
 };
@@ -101,18 +101,18 @@ while (flag) {
 
 ## Module system
 
-Mysz code structures separate logic packages using file-level tracking injections via the use keyword. Namespaces are written using path sequences separated by double colons (::).
+Mysz code structures separate logic bits using @ module detection via the use keyword. Namespaces are written using path sequences separated by double colons (::).
 
 ```mysz
-use stdlib::io;
-use stdlib::string;
+use std::io;
+use std::string;
 ```
 
-When the compiler hits a use statement during the flattening pass, it looks up the corresponding file (stdlib/io.mysz ; stdlib/string.mysz), parses its syntax trees, and directly injects its components into the global AST scope.
+When the compiler hits a use statement during the flattening pass, it looks up the corresponding @ and finds the relevant module, parses it, and directly flattens its components into the global AST scope.
 
 ## External functions (extern)
 
-To bridge compilation to external modules like the underlying C runtime, Mysz provides the `extern fn` header block declaration. These define the function name and type signature so the compiler can validate calls safely without needing a function body block.
+To bridge compilation to external modules like the underlying C runtime, Mysz provides the `extern fn` declaration. These define the function name and type signature so the compiler can validate calls safely without needing a function body block.
 
 ```mysz
 extern fn print_str(a: str, newline: bool);
@@ -134,12 +134,12 @@ struct Box<T> {
 ```
 A generic struct is instantiated by supplying a concrete type in place of `T` when declaring a variable:
 ```mysz
-var x: Box<char>;
+var x: Box<char> = Box::<char> {length: 0, capacity: 0, elementSize: 0, data: &data};
 var nums: Box<int>;
 ```
 
 ### Generic functions
-Functions can declare a type parameter the same way, and use it anywhere a type is expected in their signature or body — including in `ptr<T>` parameters and in `sizeof(T)`:
+Functions can declare a type parameter the same way, and use it anywhere a type is expected in their signature or body:
 ```mysz
 fn pub Box_init<T>(b: ptr<Box<T>>) {
     box_init::<T>(b, sizeof(T));
@@ -171,7 +171,7 @@ extern fn box_destroy<T>(b: ptr<Box<T>>);
 ```
 
 ## `sizeof`
-`sizeof(T)` returns the byte size of a type as an `int`, and works with a generic type parameter — it resolves to the size of whatever concrete type `T` was instantiated with:
+`sizeof(T)` returns the byte size of a type as an `int`:
 ```mysz
 box_init::<T>(b, sizeof(T));
 ```
@@ -211,9 +211,11 @@ Nothing about the value actually changes, just the type
 
 supported bit casts:
 
-ptr<T> -> ptr<T>
+ptr<T> <-> ptr<T>
 
-ptr<char> -> str
+ptr<char> <-> str
+
+char <-> u8
 
 ### Extend
 
@@ -223,6 +225,8 @@ supported extends:
 
 I8 | U8 -> Int | UInt
 
+float -> double
+
 ### Truncate
 
 Truncates how much bytes is used to store the value, by just ignoring the high bits.
@@ -230,3 +234,17 @@ Truncates how much bytes is used to store the value, by just ignoring the high b
 supported truncates:
 
 Int | UInt -> I8 | U8
+
+double -> float
+
+### ftoi / itof
+
+ftoi / itof stands for Float TO Int / Int TO Float, this converts integers to decimals and back.
+
+Supported FTOIs:
+
+double | float -> uint | int
+
+Supported ITOFs:
+
+uint | int -> double | float
