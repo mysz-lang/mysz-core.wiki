@@ -146,20 +146,16 @@ fn pub Box_init<T>(b: ptr<Box<T>>) {
 };
 ```
 
-### Calling a generic function: explicit type arguments required
-**Type arguments are never inferred from call arguments.** Every call to a generic function must supply its type parameter explicitly with `::<T>`, even when the concrete type seems obvious from the arguments passed:
+### Calling a generic function: Type or symbol
+When instantiating any symbol with a generic, be it a function, struct, or extern, you can either pass a static type:
 ```mysz
 Box_init::<int>(&x);
-box_push::<int>(&x, &1);
-```
-Omitting the type argument is a compile error:
-```mysz
-box_push(&x, &1);
 ```
 
-```
-> ./program
-Type Error: Function 'box_push' expects 1 type parameters, found 0
+or you may pass a symbol (a defined variable or generic parameter in the current scope):
+```mysz
+Box_init::<x>(&x);
+Box_push::<T>(&x, &1);
 ```
 
 ### Generic extern functions
