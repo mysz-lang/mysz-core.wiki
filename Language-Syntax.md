@@ -47,11 +47,12 @@ fn square(n: int): int {
 ### public function
 
 ```
+use std::cout;
 use std::io;
 
 fn pub main(): int {
     var message = "Hello, world!"; 
-    print_str(message);
+    print(stdout(), message);
     return 0;
 };
 ```
@@ -64,9 +65,9 @@ If / Else requires parentheses around the condition expression:
 
 ```mysz
 if (flag == true) {
-    print_str("Condition is true", true);
+    println(stdout(), "Condition is true");
 } else {
-    print_str("Condition is false", true);
+    println(stdout(), "Condition is false");
 };
 ```
 
@@ -85,7 +86,7 @@ E.G.
 
 ``` mysz
 for (var i = 0; i < 10; i = i + 1) {
-    print_int(i, true);
+    println(stdout(), i);
 };
 ```
 
@@ -110,7 +111,9 @@ use std::string;
 
 When the compiler hits a use statement during the flattening pass, it looks up the corresponding @ and finds the relevant module, parses it, and directly flattens its components into the global AST scope.
 
-## External functions (extern)
+## External symbols (extern)
+
+### External functions (extern fn)
 
 To bridge compilation to external modules like the underlying C runtime, Mysz provides the `extern fn` declaration. These define the function name and type signature so the compiler can validate calls safely without needing a function body block.
 
@@ -118,6 +121,21 @@ To bridge compilation to external modules like the underlying C runtime, Mysz pr
 extern fn print_str(a: str, newline: bool);
 extern fn print_int(n: int, newline: bool);
 extern fn print_char(c: char, newline: bool);
+```
+
+### External constants (extern const)
+
+To bridge compilation even better, Mysz provides the `extern const` declaration. These define external symbols that will past the lifetime of myszc, such as linking.
+
+```mysz
+extern const MY_VALUE: int;
+```
+
+Then in another language:
+
+```C
+#include <stdint.h>
+const int64_t MY_VALUE = 20;
 ```
 
 ## Generics
